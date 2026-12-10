@@ -115,6 +115,12 @@ version_scheme = "post-release" # Generates version numbers based on Git tags
 # Version File Generation
 # ----------------------
 # Automatically creates a version file in the package
+[tool.hatch.build]
+exclude = [
+    "AGENTS.md", "AGENTS.override.md", "CLAUDE.md", "CLAUDE.local.md",
+    "GEMINI.md", "copilot-instructions.md", ".cursorrules", ".cursor/rules/",
+]
+
 [tool.hatch.build.hooks.vcs]
 version-file = "src/twat_ez/__version__.py"
 
