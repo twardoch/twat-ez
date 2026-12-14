@@ -18,35 +18,35 @@ This section is for anyone looking to understand what `twat-ez` does, who can be
 
 At its heart, `twat-ez` aims to make Python scripting more robust and less cumbersome. Whether you're writing standalone scripts or extending the `twat` application, `twat-ez` provides tools to handle common challenges:
 
-*   **Effortless Dependency Management:** Automatically install required Python packages for your scripts on-the-fly.
-*   **Reliable Tool Discovery:** Find system executables (like `git`, `pip`, or custom tools) without worrying about diverse user environments.
-*   **Convenient Web Downloads:** Fetch content from URLs with built-in support for redirects and flexible decoding.
-*   **`twat` Ecosystem Enhancement:** Serves as a plugin for the `twat` application, extending its capabilities.
+- **Effortless Dependency Management:** Automatically install required Python packages for your scripts on-the-fly.
+- **Reliable Tool Discovery:** Find system executables (like `git`, `pip`, or custom tools) without worrying about diverse user environments.
+- **Convenient Web Downloads:** Fetch content from URLs with built-in support for redirects and flexible decoding.
+- **`twat` Ecosystem Enhancement:** Serves as a plugin for the `twat` application, extending its capabilities.
 
 ### Who is it for?
 
 `twat-ez` is designed for:
 
-*   **Python Developers & Scripters:** Anyone writing Python scripts that need to interact with system tools, manage their own dependencies, or fetch data from the web.
-*   **Users of the `twat` Ecosystem:** Individuals leveraging the `twat` application can benefit from the extended functionalities `twat-ez` provides as a plugin.
-*   **Developers in Specialized Environments:** Useful for those working with Python in environments that might have their own package management or specific path configurations (e.g., within applications like FontLab which bundle Python).
+- **Python Developers & Scripters:** Anyone writing Python scripts that need to interact with system tools, manage their own dependencies, or fetch data from the web.
+- **Users of the `twat` Ecosystem:** Individuals leveraging the `twat` application can benefit from the extended functionalities `twat-ez` provides as a plugin.
+- **Developers in Specialized Environments:** Useful for those working with Python in environments that might have their own package management or specific path configurations (e.g., within applications like FontLab which bundle Python).
 
 ### Why is it useful?
 
 `twat-ez` offers several benefits to streamline your development workflow:
 
-*   **Reduced Setup Friction:** Scripts can define and install their own dependencies using the `@needs` decorator. This means users don't have to manually `pip install` packages before running your script.
-*   **Increased Script Portability:** The enhanced tool discovery mechanism (`py_needs.which`) reliably finds executables across different operating systems and common installation locations (including standard system paths, user binary directories, and XDG paths).
-*   **Simplified Web Interaction:** The `download_url` function handles complexities like HTTP redirects and offers options for how content is returned (bytes or string), trying to use efficient QtNetwork libraries if available.
-*   **Extensibility for `twat`:** As a plugin, it seamlessly integrates with and expands the `twat` application's feature set.
-*   **Modern and Maintained:** Built with modern Python practices, type-hinted, linted, tested, and actively maintained.
+- **Reduced Setup Friction:** Scripts can define and install their own dependencies using the `@needs` decorator. This means users don't have to manually `pip install` packages before running your script.
+- **Increased Script Portability:** The enhanced tool discovery mechanism (`py_needs.which`) reliably finds executables across different operating systems and common installation locations (including standard system paths, user binary directories, and XDG paths).
+- **Simplified Web Interaction:** The `download_url` function handles complexities like HTTP redirects and offers options for how content is returned (bytes or string), trying to use efficient QtNetwork libraries if available.
+- **Extensibility for `twat`:** As a plugin, it seamlessly integrates with and expands the `twat` application's feature set.
+- **Modern and Maintained:** Built with modern Python practices, type-hinted, linted, tested, and actively maintained.
 
 ### Key Features Overview
 
-*   **`@needs` Decorator:** Just decorate a function with `@needs(["package_a", "package_b"])`, and `twat-ez` will ensure these packages are installed (using `uv`) before your function runs.
-*   **Smart Executable Locator (`py_needs.which`):** An improved `which` command that searches an extensive set of paths, making your scripts more resilient to different environment setups.
-*   **Resilient URL Downloader (`py_needs.download_url`):** A simple function to get content from the web, with automatic redirect following and fallback mechanisms.
-*   **`twat` Plugin Integration:** Designed to work as part of the `twat` application.
+- **`@needs` Decorator:** Just decorate a function with `@needs(["package_a", "package_b"])`, and `twat-ez` will ensure these packages are installed (using `uv`) before your function runs.
+- **Smart Executable Locator (`py_needs.which`):** An improved `which` command that searches an extensive set of paths, making your scripts more resilient to different environment setups.
+- **Resilient URL Downloader (`py_needs.download_url`):** A simple function to get content from the web, with automatic redirect following and fallback mechanisms.
+- **`twat` Plugin Integration:** Designed to work as part of the `twat` application.
 
 ### Installation
 
@@ -172,6 +172,7 @@ def cowsay_a_message():
 
 # cowsay_a_message() # Uncomment to run
 ```
+
 **Important:** For executables installed with `target=True` to be runnable directly, the `bin` directory of your `UV_INSTALL_TARGET` (e.g., `/path/to/my/tools/python_libs/bin`) must be in your system's `PATH` environment variable.
 
 ##### 3. Downloading Content from URLs
@@ -230,9 +231,10 @@ This will print the content of `example.com` to standard output. You can explore
 uv run ./src/twat_ez/py_needs.py -- --help
 python -m twat_ez.py_needs -- --help
 ```
+
 *(Note: The double dash `--` is used with `uv run` to separate arguments for `uv run` itself from arguments for the script. For `python -m`, it's used to signal end of options for `python` and start of options for the script if the script itself parses options in a way that might conflict.)*
 
----
+______________________________________________________________________
 
 ## Part 2: Technical Deep Dive & Contribution Guide
 
@@ -245,107 +247,125 @@ The primary logic of `twat-ez` resides in `src/twat_ez/py_needs.py`. This module
 #### Overall Architecture
 
 `py_needs.py` is structured into several key areas:
-*   **Path Providers & Environment Functions:** Manages system path discovery and environment interactions.
-*   **Utility Functions:** Core helpers for tasks like executable verification.
-*   **URL Download Functions:** Implements network content retrieval.
-*   **UV Installation Helpers:** Manages the `uv` package manager lifecycle and related `pip` discovery.
-*   **Decorators & Main Function:** Includes the `@needs` decorator and the CLI entry point.
+
+- **Path Providers & Environment Functions:** Manages system path discovery and environment interactions.
+- **Utility Functions:** Core helpers for tasks like executable verification.
+- **URL Download Functions:** Implements network content retrieval.
+- **UV Installation Helpers:** Manages the `uv` package manager lifecycle and related `pip` discovery.
+- **Decorators & Main Function:** Includes the `@needs` decorator and the CLI entry point.
 
 #### Path Management and Executable Discovery
 
 A robust mechanism for finding executables is crucial for scripts that need to call external tools.
 
-*   **`build_extended_path()`:** This is the cornerstone of executable discovery. It constructs a comprehensive `PATH` string by concatenating paths from several sources in a specific order:
-    1.  The current `PATH` environment variable.
-    2.  XDG specification paths (see `get_xdg_paths()`).
-    3.  System-specific common binary locations (see `get_system_specific_paths()`).
-    4.  Default Python paths (`os.defpath`).
-    5.  Paths from any custom path providers registered via `register_path_provider()`.
-    The resulting list is deduplicated while preserving order, and only includes existing directories. This function's output is LRU cached via `functools.lru_cache`.
+- **`build_extended_path()`:** This is the cornerstone of executable discovery. It constructs a comprehensive `PATH` string by concatenating paths from several sources in a specific order:
 
-*   **`get_xdg_paths()`:** Retrieves paths based on the XDG Base Directory Specification. It checks `XDG_BIN_HOME` and the parent `bin` directory of `XDG_DATA_HOME` (e.g., `$XDG_DATA_HOME/../bin`). If these are not set, it defaults to `~/.local/bin` if it exists.
+  1. The current `PATH` environment variable.
+  1. XDG specification paths (see `get_xdg_paths()`).
+  1. System-specific common binary locations (see `get_system_specific_paths()`).
+  1. Default Python paths (`os.defpath`).
+  1. Paths from any custom path providers registered via `register_path_provider()`.
+     The resulting list is deduplicated while preserving order, and only includes existing directories. This function's output is LRU cached via `functools.lru_cache`.
 
-*   **`get_system_specific_paths()`:** Provides a list of common executable locations tailored to the operating system:
-    *   **macOS:** Includes `/usr/local/bin`, `/opt/homebrew/bin` (for Apple Silicon Homebrew), standard system bins, and Xcode paths.
-    *   **Windows:** Includes user AppData paths, System32, PowerShell paths, and Chocolatey paths.
-    *   **Linux/Other:** Includes standard system bins and `/snap/bin` if it exists.
+- **`get_xdg_paths()`:** Retrieves paths based on the XDG Base Directory Specification. It checks `XDG_BIN_HOME` and the parent `bin` directory of `XDG_DATA_HOME` (e.g., `$XDG_DATA_HOME/../bin`). If these are not set, it defaults to `~/.local/bin` if it exists.
 
-*   **`which(cmd, mode=os.F_OK | os.X_OK, path=None, verify=True)`:** This is an enhanced version of `shutil.which`. It uses the path string generated by `build_extended_path()` (or a custom one if provided) to search for the command `cmd`.
-    *   If `verify=True` (default), after finding an executable, it calls `verify_executable()` on it. If verification fails, `which` returns `None`.
-    *   The result is LRU cached.
+- **`get_system_specific_paths()`:** Provides a list of common executable locations tailored to the operating system:
 
-*   **`verify_executable(path_to_exe)`:** Performs basic security and sanity checks on a potential executable:
-    *   Ensures the path exists and is a regular file.
-    *   On Unix-like systems, checks if the file is world-writable (mode `0o002`), returning `False` (unsafe) if it is.
-    *   (Currently, Windows checks are minimal beyond existence and file type).
+  - **macOS:** Includes `/usr/local/bin`, `/opt/homebrew/bin` (for Apple Silicon Homebrew), standard system bins, and Xcode paths.
+  - **Windows:** Includes user AppData paths, System32, PowerShell paths, and Chocolatey paths.
+  - **Linux/Other:** Includes standard system bins and `/snap/bin` if it exists.
 
-*   **`which_pip()`:** Locates the `pip` executable.
-    1.  It first calls `py_needs.which("pip")`.
-    2.  If not found, it attempts to bootstrap `pip` using `ensurepip.bootstrap()`.
-    3.  After attempting bootstrap, it tries `py_needs.which("pip")` again.
-    4.  It also tries to locate `pip` via `importlib.util.find_spec("pip")` as a final fallback.
-    *   The result is LRU cached.
+- **`which(cmd, mode=os.F_OK | os.X_OK, path=None, verify=True)`:** This is an enhanced version of `shutil.which`. It uses the path string generated by `build_extended_path()` (or a custom one if provided) to search for the command `cmd`.
 
-*   **`which_uv()`:** Locates the `uv` executable.
-    1.  It first calls `py_needs.which("uv")`.
-    2.  If `uv` is not found, it attempts to install `uv` for the current user by calling `pip install --user uv` (using the `pip` found by `which_pip()`).
-    3.  After an installation attempt, it calls `py_needs.which("uv")` again.
-    *   The result is LRU cached.
+  - If `verify=True` (default), after finding an executable, it calls `verify_executable()` on it. If verification fails, `which` returns `None`.
+  - The result is LRU cached.
 
-*   **FontLab Integration (`_get_fontlab_site_packages()` and `get_site_packages_path()`):**
-    *   `_get_fontlab_site_packages()`: Checks if running within FontLab (via `import fontlab`) and if so, constructs the path to FontLab's specific `site-packages` directory if it's in `sys.path`.
-    *   `get_site_packages_path()`: Uses `_get_fontlab_site_packages()` first. If FontLab is not detected or its site-packages aren't relevant, it falls back to `site.getusersitepackages()`. This path is used as the default for `UV_INSTALL_TARGET`.
+- **`verify_executable(path_to_exe)`:** Performs basic security and sanity checks on a potential executable:
+
+  - Ensures the path exists and is a regular file.
+  - On Unix-like systems, checks if the file is world-writable (mode `0o002`), returning `False` (unsafe) if it is.
+  - (Currently, Windows checks are minimal beyond existence and file type).
+
+- **`which_pip()`:** Locates the `pip` executable.
+
+  1. It first calls `py_needs.which("pip")`.
+  1. If not found, it attempts to bootstrap `pip` using `ensurepip.bootstrap()`.
+  1. After attempting bootstrap, it tries `py_needs.which("pip")` again.
+  1. It also tries to locate `pip` via `importlib.util.find_spec("pip")` as a final fallback.
+
+  - The result is LRU cached.
+
+- **`which_uv()`:** Locates the `uv` executable.
+
+  1. It first calls `py_needs.which("uv")`.
+  1. If `uv` is not found, it attempts to install `uv` for the current user by calling `pip install --user uv` (using the `pip` found by `which_pip()`).
+  1. After an installation attempt, it calls `py_needs.which("uv")` again.
+
+  - The result is LRU cached.
+
+- **FontLab Integration (`_get_fontlab_site_packages()` and `get_site_packages_path()`):**
+
+  - `_get_fontlab_site_packages()`: Checks if running within FontLab (via `import fontlab`) and if so, constructs the path to FontLab's specific `site-packages` directory if it's in `sys.path`.
+  - `get_site_packages_path()`: Uses `_get_fontlab_site_packages()` first. If FontLab is not detected or its site-packages aren't relevant, it falls back to `site.getusersitepackages()`. This path is used as the default for `UV_INSTALL_TARGET`.
 
 #### Dependency Management (`@needs` decorator)
 
 The `@needs` decorator enables functions to declare their Python package dependencies, which are then auto-installed if missing.
 
-*   **Workflow:**
-    1.  When a function decorated with `@needs(mods_list, target=False)` is called, it iterates through `mods_list`.
-    2.  For each module name, `importlib.util.find_spec(mod_name)` checks if the module is installed and importable.
-    3.  Missing modules are collected. If any, `_install_with_uv(missing_list, target_flag)` is invoked.
-    4.  After a successful installation, `_import_modules(missing_list)` attempts to import them, raising an error if they're still unavailable.
+- **Workflow:**
 
-*   **`_install_with_uv(missing_packages, target_flag)`:**
-    *   Locates `uv` using `which_uv()`.
-    *   Constructs the command: `uv pip install <packages...>`.
-    *   If `target_flag` is `True`:
-        *   Appends `--target <path>` to the `uv` command. The `<path>` is from the `UV_INSTALL_TARGET` environment variable, defaulting to the output of `get_site_packages_path()`.
-    *   If `target_flag` is `False`:
-        *   Appends `--python <sys.executable>` to install into the current Python environment.
-    *   Uses `subprocess.run()` for installation. Failures raise a `RuntimeError`.
+  1. When a function decorated with `@needs(mods_list, target=False)` is called, it iterates through `mods_list`.
+  1. For each module name, `importlib.util.find_spec(mod_name)` checks if the module is installed and importable.
+  1. Missing modules are collected. If any, `_install_with_uv(missing_list, target_flag)` is invoked.
+  1. After a successful installation, `_import_modules(missing_list)` attempts to import them, raising an error if they're still unavailable.
 
-*   **`UV_INSTALL_TARGET` Environment Variable:** Controls the installation directory for `@needs(target=True)`. This is useful for creating isolated tool-specific environments.
+- **`_install_with_uv(missing_packages, target_flag)`:**
+
+  - Locates `uv` using `which_uv()`.
+  - Constructs the command: `uv pip install <packages...>`.
+  - If `target_flag` is `True`:
+    - Appends `--target <path>` to the `uv` command. The `<path>` is from the `UV_INSTALL_TARGET` environment variable, defaulting to the output of `get_site_packages_path()`.
+  - If `target_flag` is `False`:
+    - Appends `--python <sys.executable>` to install into the current Python environment.
+  - Uses `subprocess.run()` for installation. Failures raise a `RuntimeError`.
+
+- **`UV_INSTALL_TARGET` Environment Variable:** Controls the installation directory for `@needs(target=True)`. This is useful for creating isolated tool-specific environments.
 
 #### URL Downloading (`download_url`)
 
 Provides a resilient method to fetch content from HTTP/HTTPS URLs.
 
-*   **Priority System & Fallback:**
-    1.  Attempts `download_url_qt()` if `PythonQt.QtNetwork` is importable (common in FontLab).
-    2.  If `PythonQt` is unavailable or `download_url_qt()` fails, it falls back to `download_url_py()`.
-    *   Successful downloads are LRU cached.
+- **Priority System & Fallback:**
 
-*   **`download_url_qt(url, mode, max_redir)`:**
-    *   Uses `PythonQt.QtNetwork.QNetworkAccessManager` and `PythonQt.QtCore.QEventLoop` for synchronous handling of Qt's asynchronous network operations.
-    *   Manually handles HTTP redirects (301, 302, 303, 307, 308) up to `max_redir` times.
+  1. Attempts `download_url_qt()` if `PythonQt.QtNetwork` is importable (common in FontLab).
+  1. If `PythonQt` is unavailable or `download_url_qt()` fails, it falls back to `download_url_py()`.
 
-*   **`download_url_py(url, mode, max_redir)`:**
-    *   Uses Python's `urllib.request.build_opener()` and `urlopen()`.
-    *   `urllib` handles redirects automatically. `max_redir` mainly ensures interface consistency.
+  - Successful downloads are LRU cached.
 
-*   **`bin_or_str(data_bytes, mode)`:** Converts downloaded `bytes` based on `mode`:
-    *   `mode=0`: Raw `bytes`.
-    *   `mode=1` (default): UTF-8 `str`; falls back to `bytes` on `UnicodeDecodeError`.
-    *   `mode=2`: UTF-8 `str`; raises `UnicodeDecodeError` on failure.
+- **`download_url_qt(url, mode, max_redir)`:**
+
+  - Uses `PythonQt.QtNetwork.QNetworkAccessManager` and `PythonQt.QtCore.QEventLoop` for synchronous handling of Qt's asynchronous network operations.
+  - Manually handles HTTP redirects (301, 302, 303, 307, 308) up to `max_redir` times.
+
+- **`download_url_py(url, mode, max_redir)`:**
+
+  - Uses Python's `urllib.request.build_opener()` and `urlopen()`.
+  - `urllib` handles redirects automatically. `max_redir` mainly ensures interface consistency.
+
+- **`bin_or_str(data_bytes, mode)`:** Converts downloaded `bytes` based on `mode`:
+
+  - `mode=0`: Raw `bytes`.
+  - `mode=1` (default): UTF-8 `str`; falls back to `bytes` on `UnicodeDecodeError`.
+  - `mode=2`: UTF-8 `str`; raises `UnicodeDecodeError` on failure.
 
 #### Caching (`functools.lru_cache`)
 
 Several functions in `py_needs.py` use `@lru_cache` for performance by memoizing results:
-*   `download_url_qt`, `download_url_py`, `download_url`
-*   `which_uv`, `which_pip`, `which`
-*   `build_extended_path`
-Caches can be cleared programmatically (e.g., `py_needs.which.cache_clear()`).
+
+- `download_url_qt`, `download_url_py`, `download_url`
+- `which_uv`, `which_pip`, `which`
+- `build_extended_path`
+  Caches can be cleared programmatically (e.g., `py_needs.which.cache_clear()`).
 
 #### Standalone Script Capability & CLI (`main`)
 
@@ -354,14 +374,14 @@ The `if __name__ == "__main__":` block calls `main()`, which is set up to use `f
 
 ### Project Structure and Packaging
 
-*   **`src/twat_ez/__init__.py`:** Contains the package version (`__version__`), dynamically sourced from `importlib.metadata.version`.
-*   **`pyproject.toml`:** Central configuration for build and packaging:
-    *   **Build System:** `hatchling` backend with `hatch-vcs` for Git tag-based dynamic versioning. The version is written to `src/twat_ez/__version__.py` by `hatch-vcs` during build.
-    *   **Metadata:** Defines name (`twat-ez`), Python version (`>=3.10`), license (MIT).
-    *   **Dependencies:** Runtime (`twat>=1.8.1`) and optional (`dev`, `test`).
-    *   **Entry Points:** Registers `twat-ez` as a `twat` plugin: `[project.entry-points."twat.plugins"]` with `ez = "twat_ez"`.
-    *   **Hatch (`tool.hatch`):** Configures `uv` as the installer for Hatch environments. Defines environments (`default`, `lint`) and scripts for tasks like testing (`test`, `test-cov`), type checking (`type-check`), and linting (`lint`).
-*   **Tests (`tests/test_twat_ez.py`):** Pytest-based unit and integration tests.
+- **`src/twat_ez/__init__.py`:** Contains the package version (`__version__`), dynamically sourced from `importlib.metadata.version`.
+- **`pyproject.toml`:** Central configuration for build and packaging:
+  - **Build System:** `hatchling` backend with `hatch-vcs` for Git tag-based dynamic versioning. The version is written to `src/twat_ez/__version__.py` by `hatch-vcs` during build.
+  - **Metadata:** Defines name (`twat-ez`), Python version (`>=3.10`), license (MIT).
+  - **Dependencies:** Runtime (`twat>=1.8.1`) and optional (`dev`, `test`).
+  - **Entry Points:** Registers `twat-ez` as a `twat` plugin: `[project.entry-points."twat.plugins"]` with `ez = "twat_ez"`.
+  - **Hatch (`tool.hatch`):** Configures `uv` as the installer for Hatch environments. Defines environments (`default`, `lint`) and scripts for tasks like testing (`test`, `test-cov`), type checking (`type-check`), and linting (`lint`).
+- **Tests (`tests/test_twat_ez.py`):** Pytest-based unit and integration tests.
 
 ### Coding Standards and Contribution Guide
 
@@ -369,43 +389,43 @@ This project follows modern Python practices for quality and maintainability.
 
 #### 1. Development Environment
 
-*   **Hatch:** Used for environment management. [Install Hatch](https://hatch.pypa.io/latest/install/), then run `hatch shell`. This uses `uv` to create/update a virtual environment with all dependencies.
-*   **Pre-commit Hooks:** Configured in `.pre-commit-config.yaml` for automated linting/formatting. Install with `pre-commit install`.
+- **Hatch:** Used for environment management. [Install Hatch](https://hatch.pypa.io/latest/install/), then run `hatch shell`. This uses `uv` to create/update a virtual environment with all dependencies.
+- **Pre-commit Hooks:** Configured in `.pre-commit-config.yaml` for automated linting/formatting. Install with `pre-commit install`.
 
 #### 2. Code Quality
 
-*   **Ruff:** For linting and formatting. Configured in `pyproject.toml` (`[tool.ruff]`).
-    *   Check: `hatch run lint:style`
-    *   Format & Fix: `hatch run lint:fmt`
-*   **MyPy:** For static type checking. Configured in `pyproject.toml` (`[tool.mypy]`).
-    *   Check: `hatch run type-check` (or `hatch run lint:typing`).
-*   **Type Hinting:** All new code should be fully type-hinted.
+- **Ruff:** For linting and formatting. Configured in `pyproject.toml` (`[tool.ruff]`).
+  - Check: `hatch run lint:style`
+  - Format & Fix: `hatch run lint:fmt`
+- **MyPy:** For static type checking. Configured in `pyproject.toml` (`[tool.mypy]`).
+  - Check: `hatch run type-check` (or `hatch run lint:typing`).
+- **Type Hinting:** All new code should be fully type-hinted.
 
 #### 3. Testing
 
-*   **Pytest:** Tests are in the `tests` directory.
-    *   Run: `hatch run test`
-    *   Coverage: `hatch run test-cov`. Configured in `pyproject.toml` (`[tool.coverage]`).
-*   New features and bug fixes require corresponding tests.
+- **Pytest:** Tests are in the `tests` directory.
+  - Run: `hatch run test`
+  - Coverage: `hatch run test-cov`. Configured in `pyproject.toml` (`[tool.coverage]`).
+- New features and bug fixes require corresponding tests.
 
 #### 4. Versioning and Releases
 
-*   **Versioning:** `hatch-vcs` derives versions from Git tags (Semantic Versioning, e.g., `v0.1.0`).
-*   **Releases:** Pushing a `v*.*.*` tag to `main` on GitHub triggers the `release.yml` GitHub Action to build and publish to PyPI.
+- **Versioning:** `hatch-vcs` derives versions from Git tags (Semantic Versioning, e.g., `v0.1.0`).
+- **Releases:** Pushing a `v*.*.*` tag to `main` on GitHub triggers the `release.yml` GitHub Action to build and publish to PyPI.
 
 #### 5. Commit Messages
 
-*   Strive for clear, descriptive messages. Consider [Conventional Commits](https://www.conventionalcommits.org/) (e.g., `feat: ...`, `fix: ...`).
+- Strive for clear, descriptive messages. Consider [Conventional Commits](https://www.conventionalcommits.org/) (e.g., `feat: ...`, `fix: ...`).
 
 #### 6. Branching and Pull Requests
 
-*   Develop on feature branches (from `main`).
-*   Submit changes via Pull Requests to `main`. PRs are reviewed and must pass CI checks (GitHub Actions `push.yml`).
+- Develop on feature branches (from `main`).
+- Submit changes via Pull Requests to `main`. PRs are reviewed and must pass CI checks (GitHub Actions `push.yml`).
 
 #### 7. Issue Tracking
 
-*   Use [GitHub Issues](https://github.com/twardoch/twat-ez/issues) for bugs, features, and discussions.
+- Use [GitHub Issues](https://github.com/twardoch/twat-ez/issues) for bugs, features, and discussions.
 
 #### 8. License
 
-*   MIT License. Contributions are accepted under this license. See [LICENSE](LICENSE) file.
+- MIT License. Contributions are accepted under this license. See [LICENSE](LICENSE) file.

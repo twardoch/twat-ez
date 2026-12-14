@@ -117,7 +117,7 @@ Returns the full `os.pathsep`-separated PATH string used by `which`. Cached; cal
 
 ## Environment variables
 
-| Variable | Default | Description |
-|---|---|---|
-| `UV_INSTALL_TARGET` | user site-packages | Install target for `needs(..., target=True)` |
-| `CLIFIND_DEBUG` | unset | Enable debug output in `which` / path building |
+| Variable            | Default            | Description                                    |
+| ------------------- | ------------------ | ---------------------------------------------- |
+| `UV_INSTALL_TARGET` | user site-packages | Install target for `needs(..., target=True)`   |
+| `CLIFIND_DEBUG`     | unset              | Enable debug output in `which` / path building |

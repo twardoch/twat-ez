@@ -6,33 +6,33 @@
 [project]
 name = "twat-ez" # Unique package name for PyPI and installation
 dynamic = [
-    "version"
+  "version",
 ] # Version is dynamically determined from version control system
 description = "Easy and convenient utilities for the twat ecosystem" # Short, descriptive package summary
 readme = "README.md" # Path to the project's README file for package description
 requires-python = ">=3.10" # Minimum Python version required, leveraging modern Python features
 license = "MIT" # Open-source license type
 keywords = [
-    "twat",
-    "utilities",
-    "convenience",
-    "productivity"
+  "twat",
+  "utilities",
+  "convenience",
+  "productivity",
 ] # Keywords for package discovery
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: Implementation :: CPython",
-    "Programming Language :: Python :: Implementation :: PyPy",
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
 ]
 # Runtime Dependencies
 # -------------------
 # External packages required for the project to function
 dependencies = [
-    "fire>=0.6.0",   # CLI framework
-    "twat>=1.8.1", # Core twat package, providing essential functionality
+  "fire>=0.6.0", # CLI framework
+  "twat>=1.8.1", # Core twat package, providing essential functionality
 
 ]
 
@@ -41,25 +41,25 @@ dependencies = [
 # Additional dependency groups for different use cases
 [project.optional-dependencies]
 dev = [
-    "pre-commit>=4.1.0", # Git pre-commit hooks for code quality
-    "ruff>=0.9.6", # Fast Python linter and formatter
-    "mypy>=1.15.0", # Static type checker for type safety
-    "pyupgrade>=3.19.1", # Automatically upgrade Python syntax
+  "pre-commit>=4.1.0", # Git pre-commit hooks for code quality
+  "ruff>=0.9.6",       # Fast Python linter and formatter
+  "mypy>=1.15.0",      # Static type checker for type safety
+  "pyupgrade>=3.19.1", # Automatically upgrade Python syntax
 
 ]
 
 docs = [
-    "mkdocs>=1.6.0",
-    "mkdocs-material>=9.5.0",
-    "mkdocstrings[python]>=0.27.0",
+  "mkdocs>=1.6.0",
+  "mkdocs-material>=9.5.0",
+  "mkdocstrings[python]>=0.27.0",
 ]
 test = [
-    "pytest>=8.3.5", # Comprehensive testing framework
-    "pytest-cov>=6.0.0", # Code coverage measurement and reporting
+  "pytest>=8.3.5",     # Comprehensive testing framework
+  "pytest-cov>=6.0.0", # Code coverage measurement and reporting
 
 ]
 all = [
-    "twat>=1.8.1", # Core twat package for full functionality
+  "twat>=1.8.1", # Core twat package for full functionality
 
 ]
 
@@ -70,15 +70,15 @@ all = [
 ez = "twat_ez" # Plugin name and module for easy utilities
 
 [project.scripts]
-twat-ez          = "twat_ez.__main__:main"
-twat-ez-version  = "twat_ez.__main__:cmd_version"
-twat-ez-info     = "twat_ez.__main__:cmd_info"
+twat-ez = "twat_ez.__main__:main"
+twat-ez-version = "twat_ez.__main__:cmd_version"
+twat-ez-info = "twat_ez.__main__:cmd_info"
 twat-ez-py-needs = "twat_ez.__main__:cmd_py_needs"
 
 # Project Authors
 # ---------------
 [[project.authors]]
-name = "Adam Twardoch" # Primary author's name
+name = "Adam Twardoch"             # Primary author's name
 email = "adam+github@twardoch.com" # Contact email for the author
 
 # Project URLs
@@ -94,8 +94,8 @@ Source = "https://github.com/twardoch/twat-ez"
 # Specifies the build system and its requirements for packaging the project
 [build-system]
 requires = [
-    "hatchling>=1.27.0", # Modern, extensible build backend for Python projects
-    "hatch-vcs>=0.4.0", # Plugin to dynamically generate version from Git tags/commits
+  "hatchling>=1.27.0", # Modern, extensible build backend for Python projects
+  "hatch-vcs>=0.4.0",  # Plugin to dynamically generate version from Git tags/commits
 
 ]
 build-backend = "hatchling.build" # Use Hatchling as the build backend for consistent and flexible builds
@@ -117,8 +117,14 @@ version_scheme = "post-release" # Generates version numbers based on Git tags
 # Automatically creates a version file in the package
 [tool.hatch.build]
 exclude = [
-    "AGENTS.md", "AGENTS.override.md", "CLAUDE.md", "CLAUDE.local.md",
-    "GEMINI.md", "copilot-instructions.md", ".cursorrules", ".cursor/rules/",
+  "AGENTS.md",
+  "AGENTS.override.md",
+  "CLAUDE.md",
+  "CLAUDE.local.md",
+  "GEMINI.md",
+  "copilot-instructions.md",
+  ".cursorrules",
+  ".cursor/rules/",
 ]
 
 [tool.hatch.build.hooks.vcs]
@@ -136,10 +142,10 @@ packages = ["src/twat_ez"] # Only include the src/twat_ez directory in the wheel
 [tool.hatch.envs.default]
 installer = "uv"
 dependencies = [
-    "pytest", # Testing framework
-    "pytest-cov", # Coverage reporting for tests
-    "mypy>=1.15.0", # Static type checking
-    "ruff>=0.9.6", # Fast Python linter and formatter
+  "pytest",       # Testing framework
+  "pytest-cov",   # Coverage reporting for tests
+  "mypy>=1.15.0", # Static type checking
+  "ruff>=0.9.6",  # Fast Python linter and formatter
 
 ]
 
@@ -151,8 +157,8 @@ test = "pytest {args:tests}" # Run tests
 test-cov = "pytest --cov-report=term-missing --cov-config=pyproject.toml --cov=src/twat_ez --cov=tests {args:tests}" # Run tests with coverage
 type-check = "mypy src/twat_ez tests" # Perform static type checking
 lint = [
-    "ruff check src/twat_ez tests",
-    "ruff format src/twat_ez tests"
+  "ruff check src/twat_ez tests",
+  "ruff format src/twat_ez tests",
 ] # Lint and format code
 
 # Matrix Testing
@@ -168,10 +174,10 @@ python = ["3.10", "3.11", "3.12"]
 detached = true
 installer = "uv"
 dependencies = [
-    "mypy>=1.15.0", # Static type checker
-    "ruff>=0.9.6", # Linter and formatter
-    "pyupgrade>=3.19.1"
-    # Automatically upgrade Python syntax
+  "mypy>=1.15.0",      # Static type checker
+  "ruff>=0.9.6",       # Linter and formatter
+  "pyupgrade>=3.19.1",
+  # Automatically upgrade Python syntax
 ]
 
 # Linting Scripts
@@ -201,58 +207,58 @@ line-length = 120
 # isort configuration within Ruff
 [tool.ruff.lint]
 select = [
-    "A",
-    "ARG",
-    "B",
-    "C",
-    "DTZ",
-    "E",
-    "EM",
-    "F",
-    "FBT",
-    "I",
-    "ICN",
-    "ISC",
-    "N",
-    "PLC",
-    "PLE",
-    "PLR",
-    "PLW",
-    "Q",
-    "RUF",
-    "S",
-    "T",
-    "TID",
-    "UP",
-    "W",
-    "YTT",
+  "A",
+  "ARG",
+  "B",
+  "C",
+  "DTZ",
+  "E",
+  "EM",
+  "F",
+  "FBT",
+  "I",
+  "ICN",
+  "ISC",
+  "N",
+  "PLC",
+  "PLE",
+  "PLR",
+  "PLW",
+  "Q",
+  "RUF",
+  "S",
+  "T",
+  "TID",
+  "UP",
+  "W",
+  "YTT",
 ]
 ignore = [
-    "ARG001",
-    "ARG002",
-    "ARG004",
-    "ARG005",
-    "B904",
-    "C901",
-    "DTZ005",
-    "E501",
-    "F401",
-    "F811",
-    "FBT001",
-    "FBT002",
-    "FBT003",
-    "I001",
-    "ISC001",
-    "N803",
-    "PLR0911",
-    "PLR0912",
-    "PLR0913",
-    "PLR0915",
-    "PLR2004",
-    "S311",
-    "S603",
-    "S607",
-    "T201",
+  "ARG001",
+  "ARG002",
+  "ARG004",
+  "ARG005",
+  "B904",
+  "C901",
+  "DTZ005",
+  "E501",
+  "F401",
+  "F811",
+  "FBT001",
+  "FBT002",
+  "FBT003",
+  "I001",
+  "ISC001",
+  "N803",
+  "PLR0911",
+  "PLR0912",
+  "PLR0913",
+  "PLR0915",
+  "PLR2004",
+  "S311",
+  "S603",
+  "S607",
+  "T201",
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -309,21 +315,21 @@ filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
 log_cli = true
 log_cli_level = "INFO"
 markers = [
-    "benchmark: marks tests as benchmarks (select with '-m benchmark')",
-    "unit: mark a test as a unit test",
-    "integration: mark a test as an integration test",
-    "slow: marks tests as slow (select with '-m slow')",
-    "online: marks tests that require internet access",
-    "requires_api_key: marks tests that require API keys",
+  "benchmark: marks tests as benchmarks (select with '-m benchmark')",
+  "unit: mark a test as a unit test",
+  "integration: mark a test as an integration test",
+  "slow: marks tests as slow (select with '-m slow')",
+  "online: marks tests that require internet access",
+  "requires_api_key: marks tests that require API keys",
 ]
 norecursedirs = [
-    ".*",
-    "build",
-    "dist",
-    "venv",
-    "__pycache__",
-    "*.egg-info",
-    "_private",
+  ".*",
+  "build",
+  "dist",
+  "venv",
+  "__pycache__",
+  "*.egg-info",
+  "_private",
 ]
 python_classes = ["Test*"]
 python_files = ["test_*.py"]
@@ -340,13 +346,13 @@ histogram = true
 storage = "file"
 save-data = true
 compare = [
-    "min", # Minimum time
-    "max", # Maximum time
-    "mean", # Mean time
-    "stddev", # Standard deviation
-    "median", # Median time
-    "iqr", # Inter-quartile range
-    "ops", # Operations per second
-    "rounds", # Number of rounds
+  "min",    # Minimum time
+  "max",    # Maximum time
+  "mean",   # Mean time
+  "stddev", # Standard deviation
+  "median", # Median time
+  "iqr",    # Inter-quartile range
+  "ops",    # Operations per second
+  "rounds", # Number of rounds
 
 ]

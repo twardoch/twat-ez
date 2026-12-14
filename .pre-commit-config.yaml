@@ -18,7 +18,6 @@ repos:
         # Pre-commit usually creates its own isolated envs for hooks.
         # We list project dependencies here so mypy hook's env has them.
         additional_dependencies: ["twat-ez[dev,test]"] # Install project with dev and test extras
-
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.6.0 # Updated pre-commit-hooks version
     hooks:
@@ -28,4 +27,4 @@ repos:
       - id: debug-statements
       - id: check-case-conflict
       - id: mixed-line-ending
-        args: [--fix=lf] 
+        args: [--fix=lf]

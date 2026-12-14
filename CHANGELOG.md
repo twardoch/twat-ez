@@ -8,21 +8,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+
 - Excluded coding-agent instruction files from wheels and source distributions.
 
 ## [2.7.9] - 2026-06-29
 
 ### Changed
+
 - `twat_ez.main()` now prints `twat-ez v{version}` directly instead of
   delegating to the Fire CLI dispatcher (fixes `test_main_outputs_version`).
 
 ### Added
+
 - MkDocs Material documentation site (`mkdocs.yml` + `docs/`): index page
   with full API narrative and `docs/api.md` for auto-generated API reference.
 
 ## [1.7.5] - 2025-02-15
 
 ### Added
+
 - Initial release of twat-ez plugin
 - Modern Python packaging with PEP 621 compliance
 - GitHub Actions workflows for build, test, and release
@@ -36,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Basic project documentation
 
 ### Features
+
 - Plugin integration with twat
 - Development workflow using Hatch
 - Support for Python 3.10, 3.11, and 3.12
@@ -43,4 +48,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Automated CI/CD pipeline
 - Code quality checks and formatting
 
-[1.7.5]: https://github.com/twardoch/twat-ez/releases/tag/v1.7.5 
+[1.7.5]: https://github.com/twardoch/twat-ez/releases/tag/v1.7.5
