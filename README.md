@@ -70,13 +70,12 @@ uv pip install twat-ez
 
 #### As a `twat` Plugin
 
-Once installed, `twat-ez` is available as the `ez` plugin within the `twat` ecosystem. The `pyproject.toml` registers `ez = "twat_ez"`, so the host can discover it without importing the module for `twat --list` and can dispatch its package CLI with `twat ez`.
+`pyproject.toml` registers `ez = "twat_ez"`, so `twat --list` shows the plugin and `twat ez` prints its version. The commands below are provided by the `twat-ez` script (also `python -m twat_ez`).
 
 ```bash
 twat --list
 twat ez
-twat-ez
-python -m twat_ez
+twat-ez info
 ```
 
 #### Programmatic Usage with `py_needs`
@@ -209,30 +208,17 @@ except RuntimeError as e:
     print(f"Download error: {e}")
 ```
 
-#### Command-Line Usage (`py_needs.py`)
-
-The `py_needs.py` module itself can be invoked as a script using `uv run` (due to its embedded script metadata) or `python -m twat_ez.py_needs`. This exposes its functions (like `download_url`, `which`, etc.) as CLI commands, powered by the `fire` library.
-
-**Example:**
-
-To use the `download_url` function from the command line:
+#### Command-Line Usage
 
 ```bash
-# Using uv run (if you have the source code)
-uv run ./src/twat_ez/py_needs.py download_url --url="https://example.com" --mode=2
-
-# Using python -m (after installing twat-ez)
-python -m twat_ez.py_needs download_url --url="https://example.com" --mode=2
+twat-ez version                        # print the installed version
+twat-ez info                           # package name, version, modules
+twat-ez py-needs                       # list the py_needs helpers
+twat-ez py-needs --cmd uv              # locate an executable
+twat-ez py-needs --url https://example.com --mode 2   # download as text
 ```
 
-This will print the content of `example.com` to standard output. You can explore other functions similarly. Use `--help` to see the available commands and their options:
-
-```bash
-uv run ./src/twat_ez/py_needs.py -- --help
-python -m twat_ez.py_needs -- --help
-```
-
-*(Note: The double dash `--` is used with `uv run` to separate arguments for `uv run` itself from arguments for the script. For `python -m`, it's used to signal end of options for `python` and start of options for the script if the script itself parses options in a way that might conflict.)*
+`twat-ez-version`, `twat-ez-info` and `twat-ez-py-needs` are shortcuts for the same commands.
 
 ______________________________________________________________________
 
@@ -377,7 +363,7 @@ The `if __name__ == "__main__":` block calls `main()`, which is set up to use `f
 - **`src/twat_ez/__init__.py`:** Contains the package version (`__version__`), dynamically sourced from `importlib.metadata.version`.
 - **`pyproject.toml`:** Central configuration for build and packaging:
   - **Build System:** `hatchling` backend with `hatch-vcs` for Git tag-based dynamic versioning. The version is written to `src/twat_ez/__version__.py` by `hatch-vcs` during build.
-  - **Metadata:** Defines name (`twat-ez`), Python version (`>=3.10`), license (MIT).
+  - **Metadata:** Defines name (`twat-ez`), Python version (`>=3.12`), license (MIT).
   - **Dependencies:** Runtime (`twat>=1.8.1`) and optional (`dev`, `test`).
   - **Entry Points:** Registers `twat-ez` as a `twat` plugin: `[project.entry-points."twat.plugins"]` with `ez = "twat_ez"`.
   - **Hatch (`tool.hatch`):** Configures `uv` as the installer for Hatch environments. Defines environments (`default`, `lint`) and scripts for tasks like testing (`test`, `test-cov`), type checking (`type-check`), and linting (`lint`).

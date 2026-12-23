@@ -316,3 +316,15 @@ _private
 VERSION.txt
 dist/
 site/
+
+# Agent debris
+/.specstory/
+/.cursor/
+/.cursorrules
+/.sisyphus/
+/.omc/
+/CLEANUP.txt
+/REPO_CONTENT.txt
+/llms.txt
+*.log
+CLAUDE.md

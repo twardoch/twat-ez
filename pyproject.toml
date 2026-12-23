@@ -10,7 +10,7 @@ dynamic = [
 ] # Version is dynamically determined from version control system
 description = "Easy and convenient utilities for the twat ecosystem" # Short, descriptive package summary
 readme = "README.md" # Path to the project's README file for package description
-requires-python = ">=3.10" # Minimum Python version required, leveraging modern Python features
+requires-python = ">=3.12" # Minimum Python version required, leveraging modern Python features
 license = "MIT" # Open-source license type
 keywords = [
   "twat",
@@ -21,8 +21,6 @@ keywords = [
 classifiers = [
   "Development Status :: 4 - Beta",
   "Programming Language :: Python",
-  "Programming Language :: Python :: 3.10",
-  "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
@@ -165,7 +163,7 @@ lint = [
 # --------------
 # Test the package across multiple Python versions
 [[tool.hatch.envs.all.matrix]]
-python = ["3.10", "3.11", "3.12"]
+python = ["3.12"]
 
 # Linting Environment
 # ------------------
@@ -194,7 +192,7 @@ all = ["style", "typing"]
 # ----------------------------
 # Settings for the Black code formatter
 [tool.black]
-target-version = ["py310"]
+target-version = ["py312"]
 line-length = 120
 skip-string-normalization = true
 
@@ -202,7 +200,7 @@ skip-string-normalization = true
 # ------------------------
 # Comprehensive linting rules and settings
 [tool.ruff]
-target-version = "py310"
+target-version = "py312"
 line-length = 120
 # isort configuration within Ruff
 [tool.ruff.lint]
@@ -253,7 +251,9 @@ ignore = [
   "PLR0911",
   "PLR0912",
   "PLR0913",
+  "PLC0415", # imports are deliberately lazy (optional and platform-specific modules)
   "PLR0915",
+  "PLR0917",
   "PLR2004",
   "S311",
   "S603",
@@ -287,7 +287,7 @@ exclude_lines = ["no cov", "if __name__ == .__main__.:", "if TYPE_CHECKING:"]
 # --------------------------------
 # Strict type checking settings
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.12"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
