@@ -81,7 +81,7 @@ def test_public_exports_import() -> None:
 def test_main_when_called_by_the_twat_host_then_runs_the_cli(
     capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """``twat ez info`` reaches the same Fire dispatcher as the console script."""
+    """``twat ez info`` reaches the same dispatcher as the console script."""
     monkeypatch.setattr("sys.argv", ["twat ez", "info"])
 
     twat_ez.main()
@@ -615,12 +615,6 @@ class TestNeedsDecorator:
         with pytest.raises(RuntimeError, match="UV installation failed: Install failed"):
             my_func()
         mock_install_uv.assert_called_once_with(["dep1"], False)  # target is positional in _install_with_uv
-
-
-# It's good practice to also test the main function if it has significant logic,
-# but here it's mostly about the @needs decorator and `fire` integration,
-# which is harder to unit test without more complex mocking of `fire`.
-# For now, we'll assume `fire` works as expected.
 
 
 # Test bin_or_str

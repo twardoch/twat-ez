@@ -1,10 +1,4 @@
-#!/usr/bin/env -S uv run
-# /// script
-# dependencies = [
-#   "fire",
-# ]
-# ///
-# this_file: py_needs.py
+# this_file: src/twat_ez/py_needs.py
 
 """
 A focused module that provides QtNetwork-based download functionality with
@@ -671,15 +665,3 @@ def needs(mods: list[str], *, target: bool = False) -> Callable:
         return wrapper
 
     return decorator
-
-
-@needs(["fire", "pydantic"], target=False)
-def main() -> None:
-    import fire
-
-    logging.info(repr(fire))
-    return fire
-
-
-if __name__ == "__main__":
-    main()

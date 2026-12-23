@@ -43,7 +43,7 @@ content = py_needs.download_url("https://example.com/data.txt")
 ## CLI usage
 
 ```bash
-twat-ez                  # print version
+twat-ez                  # show available commands
 twat-ez version          # print version
 twat-ez info             # package metadata
 twat-ez py-needs         # list py_needs helpers

@@ -28,11 +28,7 @@ classifiers = [
 # Runtime Dependencies
 # -------------------
 # External packages required for the project to function
-dependencies = [
-  "fire>=0.6.0", # CLI framework
-  "twat>=1.8.1", # Core twat package, providing essential functionality
-
-]
+dependencies = ["twat>=3.0.0"]
 
 # Optional Dependencies
 # --------------------
@@ -56,10 +52,7 @@ test = [
   "pytest-cov>=6.0.0", # Code coverage measurement and reporting
 
 ]
-all = [
-  "twat>=1.8.1", # Core twat package for full functionality
-
-]
+all = []
 
 # Twat Plugin Registration
 # -----------------------

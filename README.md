@@ -215,10 +215,16 @@ twat-ez version                        # print the installed version
 twat-ez info                           # package name, version, modules
 twat-ez py-needs                       # list the py_needs helpers
 twat-ez py-needs --cmd uv              # locate an executable
+twat-ez py-needs --cmd 2024_01         # look up the literal name 2024_01
 twat-ez py-needs --url https://example.com --mode 2   # download as text
+twat-ez py-needs --url https://example.com --help     # show help without downloading
 ```
 
 `twat-ez-version`, `twat-ez-info` and `twat-ez-py-needs` are shortcuts for the same commands.
+
+Use full option names such as `--cmd`, `--url` and `--mode`. Unknown, abbreviated
+or repeated options stop the command before it runs. Use `--verbose` for a
+traceback or `--verbose=false` for a short error message.
 
 ______________________________________________________________________
 
@@ -228,7 +234,7 @@ This section provides a more detailed look into the internal workings of `twat-e
 
 ### `py_needs.py`: Core Functionality Internals
 
-The primary logic of `twat-ez` resides in `src/twat_ez/py_needs.py`. This module is designed to be highly functional, potentially even usable as a standalone script in some contexts, thanks to its `uv run` compatibility.
+Import `twat_ez.py_needs` in Python scripts. For command-line use, run `twat-ez py-needs`.
 
 #### Overall Architecture
 
@@ -238,7 +244,7 @@ The primary logic of `twat-ez` resides in `src/twat_ez/py_needs.py`. This module
 - **Utility Functions:** Core helpers for tasks like executable verification.
 - **URL Download Functions:** Implements network content retrieval.
 - **UV Installation Helpers:** Manages the `uv` package manager lifecycle and related `pip` discovery.
-- **Decorators & Main Function:** Includes the `@needs` decorator and the CLI entry point.
+- **Dependency installation** uses the `@needs` decorator.
 
 #### Path Management and Executable Discovery
 
@@ -353,17 +359,13 @@ Several functions in `py_needs.py` use `@lru_cache` for performance by memoizing
 - `build_extended_path`
   Caches can be cleared programmatically (e.g., `py_needs.which.cache_clear()`).
 
-#### Standalone Script Capability
-
-`py_needs.py` has a shebang (`#!/usr/bin/env -S uv run`) and an embedded `/// script ... ///` block that declares `fire`, so it can be copied into a script folder and imported there. It has no command line of its own; use `twat-ez py-needs`.
-
 ### Project Structure and Packaging
 
 - **`src/twat_ez/__init__.py`:** Contains the package version (`__version__`), dynamically sourced from `importlib.metadata.version`.
 - **`pyproject.toml`:** Central configuration for build and packaging:
   - **Build System:** `hatchling` backend with `hatch-vcs` for Git tag-based dynamic versioning. The version is written to `src/twat_ez/__version__.py` by `hatch-vcs` during build.
   - **Metadata:** Defines name (`twat-ez`), Python version (`>=3.12`), license (MIT).
-  - **Dependencies:** Runtime (`twat>=1.8.1`) and optional (`dev`, `test`).
+  - **Dependencies:** Runtime (`twat>=3.0.0`) and optional (`dev`, `test`).
   - **Entry Points:** Registers `twat-ez` as a `twat` plugin: `[project.entry-points."twat.plugins"]` with `ez = "twat_ez"`.
   - **Hatch (`tool.hatch`):** Configures `uv` as the installer for Hatch environments. Defines environments (`default`, `lint`) and scripts for tasks like testing (`test`, `test-cov`), type checking (`type-check`), and linting (`lint`).
 - **Tests (`tests/test_twat_ez.py`):** Pytest-based unit and integration tests.

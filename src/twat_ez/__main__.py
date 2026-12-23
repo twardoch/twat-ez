@@ -1,9 +1,9 @@
 # this_file: src/twat_ez/__main__.py
-"""Fire CLI entry point for twat-ez."""
+"""CLI entry points for twat-ez."""
 
 from __future__ import annotations
 
-import fire
+from twat.common.cli import run_cli
 
 from twat_ez import py_needs
 from twat_ez.__version__ import __version__
@@ -64,31 +64,27 @@ def _py_needs_info(
     }
 
 
-COMMANDS: dict[str, object] = {
-    "version": _version,
-    "info": _info,
-    "py-needs": _py_needs_info,
-}
+COMMANDS: dict[str, object] = {"version": _version, "info": _info, "py-needs": _py_needs_info}
 
 
 def cmd_version() -> None:
     """Entry point: twat-ez-version."""
-    fire.Fire(_version, name="twat-ez-version")
+    run_cli(_version, name="twat-ez-version")
 
 
 def cmd_info() -> None:
     """Entry point: twat-ez-info."""
-    fire.Fire(_info, name="twat-ez-info")
+    run_cli(_info, name="twat-ez-info")
 
 
 def cmd_py_needs() -> None:
     """Entry point: twat-ez-py-needs."""
-    fire.Fire(_py_needs_info, name="twat-ez-py-needs")
+    run_cli(_py_needs_info, name="twat-ez-py-needs")
 
 
 def main() -> None:
-    """Fire CLI dispatcher for twat-ez."""
-    fire.Fire(COMMANDS, name="twat-ez")
+    """Run the same commands from the module, console script and plugin."""
+    run_cli(COMMANDS, name="twat-ez")
 
 
 if __name__ == "__main__":

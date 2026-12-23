@@ -14,9 +14,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Python 3.12 or newer is required.
+- All CLI entry points use the shared launcher from `twat>=3.0.0`. Executable
+  names and URLs stay text. Use full option names such as `--mode`. Unknown,
+  repeated and abbreviated options exit with status 2 before the command runs.
+- `--help` prints to stdout without running the command, even after a URL.
+  `--verbose` accepts `true` or `false` in any case.
 
 ### Removed
 
+- The standalone `py_needs.py` demo that installed Fire and Pydantic, and the
+  direct Fire dependency. Use `twat-ez py-needs` for the CLI.
 - The tracked agent context file `src/twat_ez/CLAUDE.md`.
 
 ### Fixed
