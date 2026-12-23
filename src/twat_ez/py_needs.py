@@ -66,7 +66,7 @@ def _get_fontlab_site_packages() -> Path | None:
         site_packages_path = fontlab_path / "python" / python_version / "site-packages"
 
         # Only return the path if it's actually in sys.path
-        return site_packages_path if str(site_packages_path) in sys.path else None
+        return site_packages_path if site_packages_path in map(Path, sys.path) else None
 
     except ImportError:
         return None

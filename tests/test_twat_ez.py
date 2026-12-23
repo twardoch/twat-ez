@@ -152,7 +152,7 @@ class TestPathProviders:
 
         expected_paths = [
             Path("/custom/xdg_bin"),
-            Path("/custom/xdg_data/../bin").resolve(),  # parent of xdg_data then bin
+            Path("/custom/bin"),  # parent of xdg_data then bin
             Path("/home/user/.local/bin"),
         ]
 
