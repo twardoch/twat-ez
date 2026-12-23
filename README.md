@@ -70,11 +70,11 @@ uv pip install twat-ez
 
 #### As a `twat` Plugin
 
-`pyproject.toml` registers `ez = "twat_ez"`, so `twat --list` shows the plugin and `twat ez` prints its version. The commands below are provided by the `twat-ez` script (also `python -m twat_ez`).
+`pyproject.toml` registers `ez = "twat_ez"`, so `twat --list` shows the plugin. `twat ez`, the `twat-ez` script and `python -m twat_ez` run the same commands.
 
 ```bash
 twat --list
-twat ez
+twat ez info
 twat-ez info
 ```
 

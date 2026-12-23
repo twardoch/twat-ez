@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [3.0.0]
 
+### Fixed
+
+- `twat ez` runs the same CLI as `twat-ez` instead of printing the version.
+
 ### Changed
 
 - Python 3.12 or newer is required.

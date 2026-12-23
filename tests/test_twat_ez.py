@@ -78,11 +78,15 @@ def test_public_exports_import() -> None:
         assert getattr(twat_ez, name) is not None
 
 
-def test_main_outputs_version(capsys: pytest.CaptureFixture[str]) -> None:
-    """The lightweight plugin CLI exposes a stable smoke-testable main()."""
+def test_main_when_called_by_the_twat_host_then_runs_the_cli(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """``twat ez info`` reaches the same Fire dispatcher as the console script."""
+    monkeypatch.setattr("sys.argv", ["twat ez", "info"])
+
     twat_ez.main()
 
-    assert "twat-ez v" in capsys.readouterr().out
+    assert "description" in capsys.readouterr().out
 
 
 class TestPathProviders:
