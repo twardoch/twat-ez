@@ -1,3 +1,4 @@
+# this_file: src/twat_ez/__init__.py
 """twat-ez: Easy and convenient utilities for the twat ecosystem.
 
 Provides :mod:`twat_ez.py_needs`, a module for managing runtime script
