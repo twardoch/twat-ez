@@ -353,10 +353,9 @@ Several functions in `py_needs.py` use `@lru_cache` for performance by memoizing
 - `build_extended_path`
   Caches can be cleared programmatically (e.g., `py_needs.which.cache_clear()`).
 
-#### Standalone Script Capability & CLI (`main`)
+#### Standalone Script Capability
 
-`py_needs.py` has a shebang (`#!/usr/bin/env -S uv run`) and an embedded `/// script ... ///` block (specifying `fire` as a dependency). This enables execution via `uv run ./src/twat_ez/py_needs.py <command> [args...]`.
-The `if __name__ == "__main__":` block calls `main()`, which is set up to use `fire`. `fire.Fire()` (implicitly called) exposes the public functions of `py_needs.py` (e.g., `download_url`, `which`) as CLI commands.
+`py_needs.py` has a shebang (`#!/usr/bin/env -S uv run`) and an embedded `/// script ... ///` block that declares `fire`, so it can be copied into a script folder and imported there. It has no command line of its own; use `twat-ez py-needs`.
 
 ### Project Structure and Packaging
 
