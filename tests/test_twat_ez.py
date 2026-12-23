@@ -211,10 +211,10 @@ class TestPathProviders:
         # We can check if it was called.
         assert mock_path_exists.called
 
-    @mock.patch.dict(os.environ, {"PATH": "/env/path1:/env/path2"})
+    @mock.patch.dict(os.environ, {"PATH": os.pathsep.join(["/env/path1", "/env/path2"])})
     @mock.patch("twat_ez.py_needs.get_xdg_paths")
     @mock.patch("twat_ez.py_needs.get_system_specific_paths")
-    @mock.patch("twat_ez.py_needs.os.defpath", "/def/path1:/def/path2", create=True)
+    @mock.patch("twat_ez.py_needs.os.defpath", os.pathsep.join(["/def/path1", "/def/path2"]), create=True)
     @mock.patch("twat_ez.py_needs.Path.is_dir", return_value=True)  # Assume all paths are dirs
     def test_build_extended_path(
         self,
@@ -251,16 +251,10 @@ class TestPathProviders:
             "/custom/provider/path",
         ]
 
-        # Check that all expected parts are in the path string
+        # Every part is its own entry, spelled and separated as this platform does it
+        entries = extended_path.split(os.pathsep)
         for part in expected_parts:
-            assert part in extended_path
-
-        # Check for correct separator
-        if sys.platform != "win32":  # Simple check, os.pathsep might be more robust
-            assert all(":" in extended_path for p in expected_parts if len(expected_parts) > 1)
-
-        # Check that paths from providers are included
-        assert "/custom/provider/path" in extended_path
+            assert str(Path(part)) in entries
 
 
 class TestVerifyExecutable:
